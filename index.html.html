@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sell.ec — Moda y mucho más | Catálogo Online</title>
+
+  <!-- Google Fonts: Editorial Serif + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF7F2',
+            cream: '#F5EFE6',
+            plum: {
+              DEFAULT: '#431B3C',
+              dark: '#2F112A',
+              light: '#5D2854',
+              soft: '#F4ECF2'
+            },
+            gold: {
+              DEFAULT: '#D49E3B',
+              light: '#E6BD6A',
+              soft: '#FBF3E2'
+            },
+            coral: {
+              DEFAULT: '#D96B52',
+              dark: '#C0563E',
+              soft: '#FCEEEB'
+            },
+            borderSoft: '#EFE8DF'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(67, 27, 60, 0.08)',
+            cardHover: '0 20px 40px -14px rgba(67, 27, 60, 0.16)',
+            soft: '0 4px 20px rgba(67, 27, 60, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF7F2;
+      color: #431B3C;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial texture */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 158, 59, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 88% 75%, rgba(217, 107, 82, 0.14) 0%, transparent 40%),
+        linear-gradient(135deg, #431B3C 0%, #34132E 60%, #4D1F45 100%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D49E3B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #431B3C;
+    }
+
+    /* Smooth card image zoom */
+    .garment-card:hover .garment-visual {
+      transform: scale(1.035);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease-out forwards;
+    }
+
+    /* Subtle shimmer on placeholder pattern */
+    .silk-sheen {
+      background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0) 48%,
+        rgba(67, 27, 60, 0.06) 100%
+      );
+    }
+
+    /* Polka dot texture for Blusa Lunares */
+    .pattern-polka {
+      background-image: radial-gradient(rgba(241, 224, 206, 0.85) 3.2px, transparent 3.4px);
+      background-size: 20px 20px;
+    }
+
+    /* Subtle leopard texture for Jean */
+    .pattern-leopard {
+      background-image:
+        radial-gradient(ellipse 8px 6px at 20% 30%, rgba(16, 26, 48, 0.55) 45%, transparent 48%),
+        radial-gradient(ellipse 6px 5px at 70% 65%, rgba(16, 26, 48, 0.45) 45%, transparent 48%),
+        radial-gradient(ellipse 7px 6px at 45% 80%, rgba(16, 26, 48, 0.5) 45%, transparent 48%),
+        radial-gradient(ellipse 5px 7px at 82% 20%, rgba(16, 26, 48, 0.42) 45%, transparent 48%);
+      background-size: 46px 46px;
+    }
+
+    /* Floral hint texture for Crop Top Floral */
+    .pattern-floral {
+      background-image:
+        radial-gradient(circle at 24% 32%, rgba(251, 245, 232, 0.72) 0%, rgba(251, 245, 232, 0.72) 6px, transparent 7px),
+        radial-gradient(circle at 72% 62%, rgba(251, 245, 232, 0.65) 0%, rgba(251, 245, 232, 0.65) 8px, transparent 9px),
+        radial-gradient(circle at 46% 80%, rgba(251, 245, 232, 0.55) 0%, rgba(251, 245, 232, 0.55) 5px, transparent 6px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-plum antialiased selection:bg-gold/30 selection:text-plum">
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header class="sticky top-0 z-40 w-full bg-ivory/92 backdrop-blur-md border-b border-borderSoft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Custom Inline SVG mimicking Sell.ec logo) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full transition-transform duration-300 group-hover:scale-105" aria-label="Logo Sell.ec">
+            <!-- Left botanical branch -->
+            <path d="M35 104 C22 82, 18 50, 38 22" fill="none" stroke="#431B3C" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="26" cy="76" rx="8" ry="3.6" transform="rotate(-48 26 76)" fill="#D96B52"/>
+            <ellipse cx="23" cy="56" rx="7.5" ry="3.5" transform="rotate(-38 23 56)" fill="#D49E3B"/>
+            <ellipse cx="29" cy="36" rx="7" ry="3.3" transform="rotate(-24 29 36)" fill="#D96B52"/>
+            <circle cx="17" cy="65" r="2.6" fill="#D49E3B"/>
+            <circle cx="21" cy="44" r="2.4" fill="#D96B52"/>
+            <!-- Right botanical branch -->
+            <path d="M85 104 C98 82, 102 50, 82 22" fill="none" stroke="#431B3C" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="94" cy="76" rx="8" ry="3.6" transform="rotate(48 94 76)" fill="#D49E3B"/>
+            <ellipse cx="97" cy="56" rx="7.5" ry="3.5" transform="rotate(38 97 56)" fill="#D96B52"/>
+            <ellipse cx="91" cy="36" rx="7" ry="3.3" transform="rotate(24 91 36)" fill="#D49E3B"/>
+            <circle cx="103" cy="65" r="2.6" fill="#D96B52"/>
+            <circle cx="99" cy="44" r="2.4" fill="#D49E3B"/>
+            <!-- Serif S -->
+            <text x="60" y="88" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="68" font-weight="700" fill="#431B3C">S</text>
+            <!-- Golden Hanger intertwined -->
+            <path d="M56 36 C56 30, 64 30, 64 36 C64 40, 60 41, 60 45" fill="none" stroke="#D49E3B" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M60 45 L32 63 C29 65, 30 68, 34 68 L86 68 C90 68, 91 65, 88 63 Z" fill="none" stroke="#D49E3B" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif text-2xl font-bold tracking-wider text-plum">SELL<span class="text-gold">.</span>EC</div>
+          <div class="text-[10px] font-semibold tracking-[0.22em] text-coral uppercase">Moda y mucho más</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-plum/85">
+        <a href="#catalogo" onclick="setCategoryFromNav('Todas')" class="hover:text-coral transition-colors">Catálogo</a>
+        <a href="#catalogo" onclick="setCategoryFromNav('Conjuntos')" class="hover:text-coral transition-colors">Conjuntos</a>
+        <a href="#catalogo" onclick="setCategoryFromNav('Tops & Blusas')" class="hover:text-coral transition-colors">Tops</a>
+        <a href="#catalogo" onclick="setCategoryFromNav('Jeans & Shorts')" class="hover:text-coral transition-colors">Jeans & Shorts</a>
+        <a href="#contacto" class="hover:text-coral transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Actions: WhatsApp Mini + Order Bag -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://wa.me/593967582225?text=Hola%20Sell.ec%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20prendas%20del%20cat%C3%A1logo%20%E2%9C%A8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold/50 text-xs font-semibold text-plum hover:bg-gold-soft transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          096 758 2225
+        </a>
+
+        <button
+          id="open-cart-btn"
+          onclick="openCart()"
+          class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-plum text-ivory text-sm font-semibold shadow-soft hover:bg-plum-light transition-all active:scale-95"
+          aria-label="Abrir Mi Pedido"
+        >
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden xs:inline">Mi Pedido</span>
+          <span
+            id="cart-count-badge"
+            class="min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-white text-[11px] font-bold flex items-center justify-center"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== EDITORIAL HERO BANNER ===================== -->
+  <section id="inicio" class="hero-pattern relative overflow-hidden text-ivory">
+    <!-- Decorative botanical arc lines -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full border border-gold/20"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full border border-coral/20"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-semibold tracking-widest uppercase">
+            <span>✦</span>
+            <span>Nueva Colección</span>
+            <span>✦</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-ivory">
+            Elegancia y estilo <br class="hidden sm:block" />
+            <span class="italic font-medium text-gold-light">en cada prenda</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ivory/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Moda y mucho más — Descubre nuestras piezas seleccionadas de temporada con cortes favorecedores y tonos atemporales. Envíos y pedidos directos por WhatsApp.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#catalogo"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold text-plum-dark font-bold text-sm shadow-lg hover:bg-gold-light transition-all active:scale-95"
+            >
+              <span>Explorar Catálogo (14)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/593967582225?text=Hola%20Sell.ec%2C%20quiero%20hacer%20un%20pedido%20o%20consultar%20disponibilidad%20%F0%9F%92%9B"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-ivory/35 text-ivory font-semibold text-sm hover:bg-white/10 transition-all"
+            >
+              <svg class="w-4 h-4 text-emerald-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.44 9.9-9.91 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>WhatsApp 096 758 2225</span>
+            </a>
+          </div>
+
+          <!-- Quick Highlights -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-ivory/75">
+            <span class="flex items-center gap-1.5"><span class="text-gold-light">●</span> 14 Prendas en Stock</span>
+            <span class="flex items-center gap-1.5"><span class="text-gold-light">●</span> Tallas S, S-M, M, M-L y 8</span>
+            <span class="flex items-center gap-1.5"><span class="text-gold-light">●</span> Atención Personalizada</span>
+          </div>
+        </div>
+
+        <!-- Hero Editorial Visual Card -->
+        <div class="lg:col-span-5 hidden sm:flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm rounded-3xl bg-ivory p-4 shadow-2xl border border-gold/40 text-plum">
+            <div
+              onclick="openQuickView(10)"
+              class="rounded-2xl bg-gradient-to-br from-[#6B1D2A] via-[#7A2332] to-[#431B3C] h-80 flex flex-col justify-between relative overflow-hidden cursor-pointer group"
+            >
+              <!-- Real Photo of Conjunto Strapless Wide Leg (Vino Tinto) -->
+              <img
+                src="https://i.postimg.cc/B6ZfkMHv/Conjunto_Strapless_&_Palazzo_Vino.jpg"
+                alt="Conjunto Strapless Wide Leg Vino Tinto"
+                class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none';"
+              />
+              <!-- Subtle gradient overlay for text readability -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#2F112A]/85 via-[#2F112A]/15 to-[#2F112A]/25 pointer-events-none"></div>
+
+              <div class="relative z-10 p-4 flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-ivory/95 text-plum text-[11px] font-bold tracking-wide shadow-sm">DESTACADO</span>
+                <span class="px-3 py-1 rounded-full bg-coral text-white text-[11px] font-bold shadow-sm">EN VENTA</span>
+              </div>
+
+              <div class="relative z-10 p-5 text-center text-ivory">
+                <div class="font-serif text-lg font-semibold leading-snug drop-shadow">Conjunto Strapless Wide Leg</div>
+                <div class="text-xs text-gold-light tracking-wider uppercase mt-0.5 drop-shadow">Vino Tinto • Talla S</div>
+              </div>
+            </div>
+            <div class="pt-3.5 px-1 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-widest text-coral">Colección Sell.ec</div>
+                <div class="text-sm font-bold text-plum">Piezas únicas de temporada</div>
+              </div>
+              <a href="#catalogo" class="px-3.5 py-2 rounded-full bg-plum text-ivory text-xs font-semibold hover:bg-plum-light transition-colors">
+                Ver todo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATALOG SECTION ===================== -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Section Title -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="text-xs font-bold tracking-[0.2em] uppercase text-coral mb-1.5">Catálogo Interactivo</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum">Nuestras Prendas</h2>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-plum/70 bg-white border border-borderSoft px-4 py-2 rounded-full shadow-sm">
+        <span class="text-gold text-base leading-none">✦</span>
+        <span>Catálogo actualizado con fotografías directas</span>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="bg-white rounded-3xl border border-borderSoft p-4 sm:p-6 shadow-soft mb-10 space-y-5">
+      <!-- Top Row: Search + Sort -->
+      <div class="flex flex-col sm:flex-row gap-3.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-plum/45 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar por nombre, color o estilo (ej: strapless, leopardo, beige)..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-ivory border border-borderSoft text-sm text-plum placeholder:text-plum/45 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+          />
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:w-56">
+          <label for="sort-select" class="text-xs font-semibold text-plum/60 uppercase tracking-wider shrink-0 hidden sm:inline">Ordenar:</label>
+          <select
+            id="sort-select"
+            class="w-full px-4 py-3 rounded-2xl bg-ivory border border-borderSoft text-sm font-medium text-plum focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold cursor-pointer"
+          >
+            <option value="featured">Destacados</option>
+            <option value="az">Nombre A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-plum/50">Categoría</div>
+        <div id="category-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Size Filter Chips -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-borderSoft/80">
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-plum/50 pt-2">Filtrar por Talla</div>
+          <div id="size-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="text-xs font-semibold text-plum/70 self-start sm:self-end pt-2">
+          Mostrando <span id="results-count" class="text-coral font-bold">14</span> de 14 prendas
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-borderSoft mt-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-soft flex items-center justify-center text-2xl">🛍️</div>
+      <h3 class="font-serif text-2xl font-bold text-plum mb-2">No encontramos prendas con ese filtro</h3>
+      <p class="text-sm text-plum/70 mb-6">Prueba cambiando la búsqueda, la categoría o la talla seleccionada.</p>
+      <button
+        onclick="resetFilters()"
+        class="px-6 py-2.5 rounded-full bg-plum text-ivory text-sm font-semibold hover:bg-plum-light transition-colors"
+      >
+        Ver todas las prendas
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== QUICK-VIEW MODAL ===================== -->
+  <div
+    id="quickview-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-dark/65 backdrop-blur-sm"
+    onclick="if(event.target === this) closeQuickView()"
+  >
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gold/30 relative">
+      <button
+        onclick="closeQuickView()"
+        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-ivory/90 text-plum hover:bg-plum hover:text-ivory flex items-center justify-center transition-colors shadow-sm"
+        aria-label="Cerrar detalle"
+      >
+        ✕
+      </button>
+      <div id="quickview-content" class="grid md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE-OVER "MI PEDIDO" DRAWER ===================== -->
+  <div
+    id="cart-overlay"
+    class="fixed inset-0 z-50 hidden bg-plum-dark/55 backdrop-blur-sm transition-opacity"
+    onclick="closeCart()"
+  ></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl border-l border-borderSoft transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    aria-label="Mi Pedido"
+  >
+    <!-- Drawer Header -->
+    <div class="p-6 bg-white border-b border-borderSoft flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-plum">Mi Pedido</h3>
+        <p class="text-xs text-plum/60">Envía tu lista directo a nuestro WhatsApp</p>
+      </div>
+      <button
+        onclick="closeCart()"
+        class="w-9 h-9 rounded-full bg-ivory text-plum hover:bg-plum hover:text-ivory flex items-center justify-center transition-colors"
+        aria-label="Cerrar Mi Pedido"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 bg-white border-t border-borderSoft space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-plum/70 font-medium">Total de prendas</span>
+        <span id="cart-total-qty" class="font-bold text-plum">0</span>
+      </div>
+      <button
+        id="send-whatsapp-btn"
+        onclick="sendOrderToWhatsApp()"
+        class="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.44 9.9-9.91 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span>Enviar Pedido por WhatsApp</span>
+      </button>
+      <p class="text-[11px] text-center text-plum/55">
+        También puedes escribirnos directo al <strong>096 758 2225</strong>
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="contacto" class="bg-plum text-ivory mt-16 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+        <!-- Brand -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-ivory/10 border border-gold/40 p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M35 104 C22 82, 18 50, 38 22" fill="none" stroke="#E6BD6A" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="26" cy="76" rx="8" ry="3.6" transform="rotate(-48 26 76)" fill="#D96B52"/>
+                <ellipse cx="23" cy="56" rx="7.5" ry="3.5" transform="rotate(-38 23 56)" fill="#D49E3B"/>
+                <path d="M85 104 C98 82, 102 50, 82 22" fill="none" stroke="#E6BD6A" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="94" cy="76" rx="8" ry="3.6" transform="rotate(48 94 76)" fill="#D49E3B"/>
+                <ellipse cx="97" cy="56" rx="7.5" ry="3.5" transform="rotate(38 97 56)" fill="#D96B52"/>
+                <text x="60" y="88" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="68" font-weight="700" fill="#FBF7F2">S</text>
+                <path d="M56 36 C56 30, 64 30, 64 36 C64 40, 60 41, 60 45" fill="none" stroke="#D49E3B" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M60 45 L32 63 C29 65, 30 68, 34 68 L86 68 C90 68, 91 65, 88 63 Z" fill="none" stroke="#D49E3B" stroke-width="3.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif text-2xl font-bold tracking-wider">SELL<span class="text-gold-light">.</span>EC</div>
+              <div class="text-[11px] font-semibold tracking-[0.22em] text-gold-light uppercase">Moda y mucho más</div>
+            </div>
+          </div>
+          <p class="text-sm text-ivory/75 max-w-sm">
+            Boutique online con prendas elegidas para resaltar tu estilo todos los días. ¡Consulta disponibilidad y realiza tu pedido fácil por WhatsApp!
+          </p>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="bg-white/10 border border-ivory/15 rounded-3xl p-6 text-center md:text-right space-y-3 min-w-[270px]">
+          <div class="text-xs uppercase tracking-widest text-gold-light font-semibold">Pedidos & Consultas</div>
+          <div class="font-serif text-2xl font-bold tracking-wide">096 758 2225</div>
+          <a
+            href="https://wa.me/593967582225?text=Hola%20Sell.ec%2C%20vi%20el%20cat%C3%A1logo%20online%20y%20deseo%20m%C3%A1s%20informaci%C3%B3n%20%E2%9C%A8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gold text-plum-dark font-bold text-sm hover:bg-gold-light transition-all"
+          >
+            <span>Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-ivory/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/60">
+        <span>© 2026 Sell.ec — Moda y mucho más. Todos los derechos reservados.</span>
+        <span>Hecho con estilo en Ecuador</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-plum-dark text-ivory text-sm font-semibold shadow-xl border border-gold/40 flex items-center gap-2"
+  >
+    <span class="text-gold-light">✓</span>
+    <span id="toast-message">Prenda agregada al pedido</span>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    const WHATSAPP_NUMBER = '593967582225';
+
+    // Complete catalog with 14 garments and direct photo URLs
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Top Halter Espalda Descubierta',
+        colorLabel: 'Negro',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Elegante top negro cuello halter con caída fluida y espalda descubierta.',
+        stylingTip: 'Combínalo con shorts blancos de lino o pantalón sastre tiro alto y aretes dorados para un look sofisticado de noche.',
+        badge: 'En Venta',
+        silhouette: 'halter',
+        palette: { bg: '#1D1D1F', accent: '#3B3B40', ink: '#FBF7F2' },
+        swatches: [{ name: 'Negro', hex: '#1A1A1C' }],
+        image: 'https://i.postimg.cc/TPJXtZL3/Top_Halter_Espalda_Descubierta.jpg'
+      },
+      {
+        id: 2,
+        name: 'Top Off-Shoulder Drapeado',
+        colorLabel: 'Beige / Camel',
+        category: 'Tops & Blusas',
+        size: 'S-M',
+        description: 'Top de hombros descubiertos en tono camel con fruncido lateral favorecedor.',
+        stylingTip: 'Ideal con jeans de tiro alto o falda midi en tonos crema para realzar el escote hombros afuera.',
+        badge: 'Nuevo',
+        silhouette: 'offshoulder',
+        palette: { bg: '#C19572', accent: '#A67B58', ink: '#FBF7F2' },
+        swatches: [{ name: 'Beige / Camel', hex: '#C19572' }],
+        image: 'https://i.postimg.cc/wBQdwSyt/Top_Hombros_Descubiertos_Drapeado.jpg'
+      },
+      {
+        id: 3,
+        name: 'Top Strapless Nudo y Encaje',
+        colorLabel: 'Palo de Rosa / Terracota',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Top strapless con nudo frontal retorcido y bajo asimétrico con detalle de encaje floral.',
+        stylingTip: 'Lúcelo con pantalón blanco o marfil para que el encaje floral y el corte asimétrico sean los protagonistas.',
+        badge: 'En Venta',
+        silhouette: 'strapless-lace',
+        palette: { bg: '#A66F63', accent: '#8E5A4F', ink: '#FBF7F2' },
+        swatches: [{ name: 'Palo de Rosa / Terracota', hex: '#A66F63' }],
+        image: 'https://i.postimg.cc/8CmVZqJJ/Top_Strapless_Asimétrico_con_Encaje.jpg'
+      },
+      {
+        id: 4,
+        name: 'Top Strapless Asimétrico',
+        colorLabel: 'Coral / Salmón',
+        category: 'Tops & Blusas',
+        size: 'S',
+        description: 'Top strapless ajustado con fruncido lateral y corte diagonal moderno.',
+        stylingTip: 'Perfecto para salidas de tarde con pantalón beige sastre o denim azul claro.',
+        badge: 'En Venta',
+        silhouette: 'strapless-asym',
+        palette: { bg: '#EB8C7E', accent: '#D67567', ink: '#431B3C' },
+        swatches: [{ name: 'Coral / Salmón', hex: '#EB8C7E' }],
+        image: 'https://i.postimg.cc/MGm89hMf/Top_Strapless_Drapeado_Asimétrico.jpg'
+      },
+      {
+        id: 5,
+        name: 'Crop Top Floral Nudo Frontal',
+        colorLabel: 'Verde Salvia / Crema',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Crop top fresco de tirantes finos con estampado floral en verde salvia y nudo en el pecho.',
+        stylingTip: 'Crea un outfit fresco y romántico con pantalones culotte color crema o shorts de tiro alto.',
+        badge: 'Nuevo',
+        silhouette: 'floral-crop',
+        pattern: 'pattern-floral',
+        palette: { bg: '#6C8469', accent: '#566C53', ink: '#FBF7F2' },
+        swatches: [
+          { name: 'Verde Salvia', hex: '#6C8469' },
+          { name: 'Crema', hex: '#F3ECE0' }
+        ],
+        image: 'https://i.postimg.cc/Xvk0sTGy/Crop_Top_Floral_con_Nudo.jpg'
+      },
+      {
+        id: 6,
+        name: 'Body Manga Larga Básico',
+        colorLabel: 'Verde Salvia',
+        category: 'Bodys',
+        size: 'S',
+        description: 'Body ajustado de manga larga y cuello redondo, básico versátil en tono verde salvia.',
+        stylingTip: 'Un infaltable en tu clóset: úsalo con jeans wide leg, falda sastre o debajo de un blazer neutro.',
+        badge: 'En Venta',
+        silhouette: 'bodysuit',
+        palette: { bg: '#95A28B', accent: '#7D8B73', ink: '#2F112A' },
+        swatches: [{ name: 'Verde Salvia', hex: '#95A28B' }],
+        image: 'https://i.postimg.cc/k4MPzfKV/Body_Manga_Larga_Básico.jpg'
+      },
+      {
+        id: 7,
+        name: 'Top Strapless Peplum Globo',
+        colorLabel: 'Rosa / Blanco',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Top strapless con drapeado en la cintura y falda tipo peplum globo. Colores disponibles: Rosa y Blanco.',
+        stylingTip: 'El volumen peplum define la cintura de forma espectacular. Combínalo con pantalones rectos beige o negros.',
+        badge: '2 Colores',
+        silhouette: 'peplum',
+        palette: { bg: '#F08E85', accent: '#DC776E', ink: '#431B3C' },
+        swatches: [
+          { name: 'Rosa', hex: '#F08E85' },
+          { name: 'Blanco', hex: '#FFFFFF' }
+        ],
+        image: 'https://i.postimg.cc/CKsVcWBd/Top_Strapless_Peplum_Globo.jpg'
+      },
+      {
+        id: 8,
+        name: 'Blusa Lunares Cuello Alto',
+        colorLabel: 'Marrón Chocolate / Beige',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Blusa manga corta con estampado de lunares clásicos, cuello alto y abertura keyhole frontal.',
+        stylingTip: 'Estiliza con pantalón beige sastre y mocasines o sandalias de tacón medio para un aire chic atemporal.',
+        badge: 'En Venta',
+        silhouette: 'blouse',
+        pattern: 'pattern-polka',
+        palette: { bg: '#4E342A', accent: '#3B261E', ink: '#FBF7F2' },
+        swatches: [
+          { name: 'Marrón Chocolate', hex: '#4E342A' },
+          { name: 'Beige', hex: '#E6D4C1' }
+        ],
+        image: 'https://i.postimg.cc/26jNM2hb/Blusa_Lunares_Cuello_Gota.jpg'
+      },
+      {
+        id: 9,
+        name: 'Short Sastre con Cinturón',
+        colorLabel: 'Caramelo / Camel',
+        category: 'Jeans & Shorts',
+        size: 'M',
+        description: 'Short de tiro alto con pinzas elegantes y cinturón a juego con hebilla forrada.',
+        stylingTip: 'Llévalo con un top strapless blanco o body ajustado para resaltar la cintura con su cinturón forrado.',
+        badge: 'En Venta',
+        silhouette: 'shorts',
+        palette: { bg: '#9D6234', accent: '#824E26', ink: '#FBF7F2' },
+        swatches: [{ name: 'Caramelo / Camel', hex: '#9D6234' }],
+        image: 'https://i.postimg.cc/MTZJNdVH/Conjunto_Corsé_&_Short_Sastre_con_Cinturón.jpg'
+      },
+      {
+        id: 10,
+        name: 'Conjunto Strapless Wide Leg',
+        colorLabel: 'Vino / Tinto',
+        category: 'Conjuntos',
+        size: 'S',
+        description: 'Conjunto de dos piezas: top strapless minimalista y pantalón ancho de caída fluida en tono vino tinto.',
+        stylingTip: 'Un total look poderoso para eventos o cenas. Solo añade tacones dorados o nude y un clutch pequeño.',
+        badge: 'Destacado',
+        silhouette: 'set-strapless',
+        palette: { bg: '#6F1B24', accent: '#531219', ink: '#FBF7F2' },
+        swatches: [{ name: 'Vino / Tinto', hex: '#6F1B24' }],
+        image: 'https://i.postimg.cc/B6ZfkMHv/Conjunto_Strapless_&_Palazzo_Vino.jpg'
+      },
+      {
+        id: 11,
+        name: 'Conjunto Chaleco Sastre',
+        colorLabel: 'Rosa Palo',
+        category: 'Conjuntos',
+        size: 'M-L',
+        description: 'Sofisticado conjunto de chaleco cruzado sin mangas con botones metálicos y pantalón wide leg con pinzas.',
+        stylingTip: 'Perfecto para la oficina o eventos de día. Úsalo junto para un look elegante o separa las piezas.',
+        badge: 'Nuevo',
+        silhouette: 'set-vest',
+        palette: { bg: '#DF9B9A', accent: '#CA8483', ink: '#431B3C' },
+        swatches: [{ name: 'Rosa Palo', hex: '#DF9B9A' }],
+        image: 'https://i.postimg.cc/QtNZw01t/Conjunto_Chaleco_Asimétrico_&_Pantalón_Rosa.jpg'
+      },
+      {
+        id: 12,
+        name: 'Jean Wide Leg Detalle Leopardo',
+        colorLabel: 'Azul Oscuro',
+        category: 'Jeans & Shorts',
+        size: '8',
+        description: 'Jean de pierna ancha y tiro alto con sutil textura de estampado leopardo tono sobre tono.',
+        stylingTip: 'Equilibra su textura animal print con un suéter o body básico color marfil, negro o vino.',
+        badge: 'Tendencia',
+        silhouette: 'jeans',
+        pattern: 'pattern-leopard',
+        palette: { bg: '#2A4066', accent: '#1F304D', ink: '#FBF7F2' },
+        swatches: [{ name: 'Azul Oscuro', hex: '#2A4066' }],
+        image: 'https://i.postimg.cc/xd3S6WJT/Jean_Wide_Leg_Estampado_Leopardo.jpg'
+      },
+      {
+        id: 13,
+        name: 'Conjunto Chaleco Sastre',
+        colorLabel: 'Beige / Arena',
+        category: 'Conjuntos',
+        size: 'M-L',
+        description: 'Elegante conjunto de chaleco sastre con tres botones frontales y pantalón wide leg de tiro alto en tono beige.',
+        stylingTip: 'El conjunto monocromático beige nunca falla. Complementa con accesorios en oro y cartera estructurada.',
+        badge: 'Destacado',
+        silhouette: 'set-vest',
+        palette: { bg: '#CCA78A', accent: '#B68F72', ink: '#431B3C' },
+        swatches: [{ name: 'Beige / Arena', hex: '#CCA78A' }],
+        image: 'https://i.postimg.cc/G23nVqG9/Conjunto_Chaleco_Asimétrico_&_Pantalón_Camel.jpg'
+      },
+      {
+        id: 14,
+        name: 'Blusa strapless con vuelos',
+        colorLabel: 'Único',
+        category: 'Tops & Blusas',
+        size: 'M',
+        description: 'Blusa strapless con movimiento y detalle de vuelos para un acabado femenino y actual.',
+        stylingTip: 'Combínala con pantalones rectos, falda midi o jeans de tiro alto para destacar el volumen de los vuelos.',
+        badge: 'Nuevo',
+        silhouette: 'strapless-asym',
+        palette: { bg: '#D8B4A0', accent: '#BF9782', ink: '#431B3C' },
+        swatches: [{ name: 'Único', hex: '#D8B4A0' }],
+        image: 'https://i.postimg.cc/6QfNMD2q/Blusa_strapless_con_vuelos..jpg'
+      }
+    ];
+
+    const CATEGORIES = ['Todas', 'Tops & Blusas', 'Conjuntos', 'Jeans & Shorts', 'Bodys'];
+    const SIZES = ['Todas', 'S', 'S-M', 'M', 'M-L', '8'];
+
+    // Application state
+    let state = {
+      category: 'Todas',
+      size: 'Todas',
+      search: '',
+      sort: 'featured',
+      cart: [], // { id, qty, selectedColor }
+      selectedColors: { 7: 'Rosa' } // Default color for peplum top
+    };
+
+    // SVG Silhouette Generator for rich tailored visual cards (fallback)
+    function getSilhouetteSVG(type, inkColor) {
+      const stroke = inkColor === '#FBF7F2' ? 'rgba(255,255,255,0.88)' : 'rgba(67,27,60,0.82)';
+      const fill = inkColor === '#FBF7F2' ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.32)';
+      const common = `fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+
+      const map = {
+        halter: `
+          <path ${common} d="M78 32 L102 32 L100 44 L132 130 Q90 144 48 130 L80 44 Z"/>
+          <path d="M78 38 L102 38" stroke="${stroke}" stroke-width="2"/>
+        `,
+        offshoulder: `
+          <path ${common} d="M40 58 Q90 50 140 58 L146 78 Q132 82 126 76 L124 136 Q90 142 56 136 L54 76 Q48 82 34 78 Z"/>
+        `,
+        'strapless-lace': `
+          <path ${common} d="M56 48 Q75 44 90 54 Q105 44 124 48 L134 138 L46 112 Z"/>
+          <circle cx="90" cy="57" r="6" fill="none" stroke="${stroke}" stroke-width="2"/>
+          <path d="M46 112 L134 138" stroke="${stroke}" stroke-width="3.2" stroke-dasharray="2 5"/>
+        `,
+        'strapless-asym': `
+          <path ${common} d="M56 48 L124 48 L128 110 L52 142 Z"/>
+        `,
+        'floral-crop': `
+          <line x1="66" y1="30" x2="66" y2="54" stroke="${stroke}" stroke-width="2.5"/>
+          <line x1="114" y1="30" x2="114" y2="54" stroke="${stroke}" stroke-width="2.5"/>
+          <path ${common} d="M54 54 Q76 48 90 62 Q104 48 126 54 L122 118 Q90 124 58 118 Z"/>
+          <circle cx="90" cy="66" r="5" fill="none" stroke="${stroke}" stroke-width="2"/>
+        `,
+        bodysuit: `
+          <path ${common} d="M68 38 Q90 48 112 38 L142 54 L152 126 L134 128 L122 72 L120 112 L94 152 L86 152 L60 112 L58 72 L46 128 L28 126 L38 54 Z"/>
+        `,
+        peplum: `
+          <path ${common} d="M56 46 L124 46 L120 96 L60 96 Z"/>
+          <path ${common} d="M60 96 L120 96 L136 132 Q90 144 44 132 Z"/>
+        `,
+        blouse: `
+          <path ${common} d="M74 34 L106 34 L138 52 L148 84 L126 88 L120 68 L118 138 L62 138 L60 68 L54 88 L32 84 L42 52 Z"/>
+          <ellipse cx="90" cy="54" rx="6" ry="11" fill="none" stroke="${stroke}" stroke-width="2"/>
+        `,
+        shorts: `
+          <path ${common} d="M54 44 L126 44 L136 132 L94 132 L90 96 L86 132 L44 132 Z"/>
+          <line x1="54" y1="58" x2="126" y2="58" stroke="${stroke}" stroke-width="2.5"/>
+          <rect x="83" y="45" width="14" height="12" rx="2" fill="none" stroke="${stroke}" stroke-width="2"/>
+        `,
+        'set-strapless': `
+          <path ${common} d="M62 28 L118 28 L115 62 L65 62 Z"/>
+          <path ${common} d="M64 72 L116 72 L130 156 L96 156 L90 108 L84 156 L50 156 Z"/>
+        `,
+        'set-vest': `
+          <path ${common} d="M66 26 L80 26 L90 48 L100 26 L114 26 L118 68 L90 74 L62 68 Z"/>
+          <circle cx="90" cy="54" r="2" fill="${stroke}"/>
+          <circle cx="90" cy="63" r="2" fill="${stroke}"/>
+          <path ${common} d="M62 78 L118 78 L130 158 L96 158 L90 112 L84 158 L50 158 Z"/>
+        `,
+        jeans: `
+          <path ${common} d="M58 32 L122 32 L134 158 L96 158 L90 88 L84 158 L46 158 Z"/>
+          <line x1="58" y1="44" x2="122" y2="44" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="90" cy="38" r="2.5" fill="${stroke}"/>
+        `
+      };
+
+      return `<svg viewBox="0 0 180 180" class="w-36 h-36 sm:w-40 sm:h-40 mx-auto drop-shadow-md transition-transform duration-500 garment-visual">${map[type] || map.halter}</svg>`;
+    }
+
+    // Build visual header block (direct photo with automatic fallback to swatch card)
+    function renderProductVisual(product, heightClass = 'h-72') {
+      if (product.image) {
+        return `
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-full ${heightClass} object-cover object-top transition-transform duration-500 garment-visual"
+          />
+          <div
+            class="hidden w-full ${heightClass} relative overflow-hidden flex flex-col items-center justify-center p-5 silk-sheen ${product.pattern || ''}"
+            style="background-color: ${product.palette.bg}; color: ${product.palette.ink};"
+          >
+            ${getSilhouetteSVG(product.silhouette, product.palette.ink)}
+            <div class="mt-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase backdrop-blur-sm border"
+                 style="border-color: ${product.palette.ink === '#FBF7F2' ? 'rgba(255,255,255,0.28)' : 'rgba(67,27,60,0.22)'}; background-color: ${product.palette.ink === '#FBF7F2' ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.38)'};">
+              ${product.colorLabel}
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div
+          class="w-full ${heightClass} relative overflow-hidden flex flex-col items-center justify-center p-5 silk-sheen ${product.pattern || ''}"
+          style="background-color: ${product.palette.bg}; color: ${product.palette.ink};"
+        >
+          ${getSilhouetteSVG(product.silhouette, product.palette.ink)}
+          <div class="mt-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase backdrop-blur-sm border"
+               style="border-color: ${product.palette.ink === '#FBF7F2' ? 'rgba(255,255,255,0.28)' : 'rgba(67,27,60,0.22)'}; background-color: ${product.palette.ink === '#FBF7F2' ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.38)'};">
+            ${product.colorLabel}
+          </div>
+        </div>
+      `;
+    }
+
+    // Render category filter pills
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'Todas'
+          ? PRODUCTS.length
+          : PRODUCTS.filter(p => p.category === cat).length;
+        const active = state.category === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+              active
+                ? 'bg-plum text-ivory border-plum shadow-sm'
+                : 'bg-ivory text-plum/80 border-borderSoft hover:border-gold hover:bg-gold-soft'
+            }"
+          >
+            ${cat} <span class="${active ? 'text-gold-light' : 'text-plum/45'} ml-1">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render size filter chips
+    function renderSizes() {
+      const container = document.getElementById('size-chips');
+      container.innerHTML = SIZES.map(sz => {
+        const active = state.size === sz;
+        const label = sz === 'Todas' ? 'Todas' : `Talla ${sz}`;
+        return `
+          <button
+            onclick="selectSize('${sz}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+              active
+                ? 'bg-coral text-white border-coral shadow-sm'
+                : 'bg-white text-plum/80 border-borderSoft hover:border-coral/50'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Filter and sort products
+    function getFilteredProducts() {
+      let list = [...PRODUCTS];
+
+      if (state.category !== 'Todas') {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.size !== 'Todas') {
+        list = list.filter(p => p.size === state.size);
+      }
+      if (state.search.trim() !== '') {
+        const q = state.search.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.colorLabel.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      }
+      if (state.sort === 'az') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      }
+      return list;
+    }
+
+    // Render product grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      const filtered = getFilteredProducts();
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const activeColor = state.selectedColors[p.id] || p.swatches[0].name;
+        const badgeColor =
+          p.badge === 'Nuevo' || p.badge === 'En Venta'
+            ? 'bg-coral text-white'
+            : p.badge === '2 Colores'
+            ? 'bg-gold text-plum-dark'
+            : 'bg-plum text-ivory';
+
+        return `
+          <article class="garment-card group bg-white rounded-3xl border border-borderSoft overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <!-- Visual Area -->
+            <div class="relative overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+              ${renderProductVisual(p, 'h-64 sm:h-72')}
+              <!-- Top Badges -->
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide shadow-sm ${badgeColor}">
+                ${p.badge}
+              </span>
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-ivory/95 text-plum shadow-sm border border-gold/30">
+                Talla ${p.size}
+              </span>
+              <!-- Quick view hover overlay button -->
+              <div class="absolute inset-x-4 bottom-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="block w-full text-center py-2 rounded-full bg-ivory/95 text-plum text-xs font-bold shadow-md">
+                  Ver detalle
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">${p.category}</div>
+                <h3
+                  onclick="openQuickView(${p.id})"
+                  class="font-serif text-lg font-bold text-plum leading-snug cursor-pointer hover:text-coral transition-colors"
+                >
+                  ${p.name}
+                </h3>
+                <p class="text-xs text-plum/70 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${p.description}
+                </p>
+
+                <!-- Color Swatches -->
+                <div class="mt-3 flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-semibold text-plum/55">Color:</span>
+                  ${p.swatches.map(sw => {
+                    const isSelected = activeColor === sw.name;
+                    return `
+                      <button
+                        onclick="selectCardColor(${p.id}, '${sw.name}')"
+                        title="${sw.name}"
+                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-all ${
+                          isSelected ? 'border-plum bg-plum-soft text-plum font-semibold' : 'border-borderSoft text-plum/70 hover:border-gold'
+                        }"
+                      >
+                        <span class="w-3 h-3 rounded-full border border-black/15" style="background-color: ${sw.hex};"></span>
+                        <span>${sw.name}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-borderSoft/80">
+                <button
+                  onclick="openQuickView(${p.id})"
+                  class="py-2.5 px-3 rounded-full border border-borderSoft text-plum text-xs font-semibold hover:border-gold hover:bg-gold-soft transition-colors"
+                >
+                  Ver detalle
+                </button>
+                <button
+                  onclick="addToCart(${p.id})"
+                  class="py-2.5 px-3 rounded-full bg-plum text-ivory text-xs font-semibold hover:bg-plum-light transition-all active:scale-95"
+                >
+                  + Agregar
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Actions
+    function selectCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function setCategoryFromNav(cat) {
+      state.category = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function selectSize(sz) {
+      state.size = sz;
+      renderSizes();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = 'Todas';
+      state.size = 'Todas';
+      state.search = '';
+      state.sort = 'featured';
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      renderCategories();
+      renderSizes();
+      renderProducts();
+    }
+
+    function selectCardColor(productId, colorName) {
+      state.selectedColors[productId] = colorName;
+      renderProducts();
+    }
+
+    // Quick-View Modal
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenColor = state.selectedColors[p.id] || p.swatches[0].name;
+
+      const content = document.getElementById('quickview-content');
+      content.innerHTML = `
+        <div class="relative overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+          ${renderProductVisual(p, 'h-72 md:h-full min-h-[300px]')}
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-coral text-white shadow-sm">
+            ${p.badge}
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold">${p.category}</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-plum mt-1 leading-tight">${p.name}</h3>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory border border-borderSoft text-xs font-bold text-plum">
+              <span>Talla disponible:</span>
+              <span class="text-coral">${p.size}</span>
+            </div>
+
+            <p class="text-sm text-plum/80 leading-relaxed">${p.description}</p>
+
+            <!-- Color selection -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-plum/60">Colores disponibles</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.swatches.map(sw => {
+                  const active = chosenColor === sw.name;
+                  return `
+                    <button
+                      onclick="state.selectedColors[${p.id}]='${sw.name}'; openQuickView(${p.id}); renderProducts();"
+                      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                        active ? 'border-plum bg-plum-soft text-plum' : 'border-borderSoft text-plum/70 hover:border-gold'
+                      }"
+                    >
+                      <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color:${sw.hex};"></span>
+                      <span>${sw.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Styling Tip -->
+            <div class="p-4 rounded-2xl bg-gold-soft/75 border border-gold/30 text-xs text-plum/85 leading-relaxed">
+              <strong class="text-plum">✦ Tip de estilo Sell.ec:</strong> ${p.stylingTip}
+            </div>
+          </div>
+
+          <!-- Modal CTAs -->
+          <div class="space-y-2.5 pt-2">
+            <button
+              onclick="addToCart(${p.id}); closeQuickView();"
+              class="w-full py-3 px-5 rounded-full bg-plum text-ivory text-sm font-bold hover:bg-plum-light transition-all active:scale-95"
+            >
+              Agregar a Mi Pedido
+            </button>
+            <a
+              href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola Sell.ec! Me interesa esta prenda:\n• ${p.name}\n• Color: ${chosenColor}\n• Talla: ${p.size}\n¿Está disponible?`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-all"
+            >
+              <span>Pedir directo por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Shopping Bag ("Mi Pedido") Logic
+    function addToCart(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const selectedColor = state.selectedColors[productId] || p.swatches[0].name;
+      const existing = state.cart.find(item => item.id === productId && item.selectedColor === selectedColor);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1, selectedColor });
+      }
+      updateCartUI();
+      showToast(`"${p.name}" agregado al pedido`);
+    }
+
+    function updateQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count-badge').textContent = totalQty;
+      document.getElementById('cart-total-qty').textContent = totalQty;
+
+      const sendBtn = document.getElementById('send-whatsapp-btn');
+      sendBtn.disabled = totalQty === 0;
+
+      const container = document.getElementById('cart-items');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-gold-soft flex items-center justify-center text-2xl">🛍️</div>
+            <div class="font-serif text-xl font-bold text-plum">Tu pedido está vacío</div>
+            <p class="text-xs text-plum/65 max-w-xs mx-auto">Agrega tus prendas favoritas del catálogo para enviarlas en un solo mensaje por WhatsApp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const thumbHtml = p.image
+          ? `<img src="${p.image}" alt="${p.name}" class="w-16 h-20 rounded-xl shrink-0 object-cover object-top border border-black/10" />`
+          : `<div class="w-16 h-20 rounded-xl shrink-0 flex items-center justify-center text-xs font-bold border border-black/5" style="background-color: ${p.palette.bg}; color: ${p.palette.ink};">${p.size}</div>`;
+
+        return `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-borderSoft shadow-sm">
+            ${thumbHtml}
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-semibold text-sm text-plum leading-snug truncate">${p.name}</h4>
+                  <button onclick="removeItem(${idx})" class="text-plum/40 hover:text-coral text-sm leading-none" aria-label="Eliminar">✕</button>
+                </div>
+                <div class="text-xs text-plum/60 mt-0.5">${item.selectedColor} • Talla ${p.size}</div>
+              </div>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-full border border-borderSoft text-plum font-bold hover:bg-ivory flex items-center justify-center">−</button>
+                <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-full border border-borderSoft text-plum font-bold hover:bg-ivory flex items-center justify-center">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    function sendOrderToWhatsApp() {
+      if (state.cart.length === 0) return;
+      const lines = state.cart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return `${idx + 1}. ${p.name} | Color: ${item.selectedColor} | Talla: ${p.size} | Cant: ${item.qty}`;
+      });
+      const message = `Hola Sell.ec ✨ Quisiera consultar disponibilidad y pedir las siguientes prendas:\n\n${lines.join('\n')}\n\n¡Muchas gracias!`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.remove('toast-enter');
+      void toast.offsetWidth; // trigger reflow
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Wire up inputs & initialize on load
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickView();
+        closeCart();
+      }
+    });
+
+    // Initial render
+    renderCategories();
+    renderSizes();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
